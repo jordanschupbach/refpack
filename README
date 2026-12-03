@@ -1,0 +1,154 @@
+refpack
+=======
+
+refpack manages a local reference library from the command line or a
+native GTK desktop window. The C++20 CLI uses the standard library,
+operating-system APIs and libcurl. The desktop app uses GTK 4 and
+Poppler, and shares the CLI's library file. Everything except PDF
+downloads works offline.
+
+Build and run on Linux
+----------------------
+
+    nix develop
+    just build
+    just run
+    just test
+
+Use just run --library PATH to open a particular library, or
+just cli list author to search from the command line. After
+installation, open Refpack from the Linux application menu
+or run refpack gui. Run refpack help for CLI commands.
+
+To build outside the Nix shell, use CMake 3.20 or newer and a C++20
+compiler, plus libcurl 7.85 or newer. The Linux desktop build also
+needs pkg-config, GTK 4.10 or newer and poppler-glib
+with development headers. The CLI supports Linux, macOS,
+and Windows. Use -DREFPACK_BUILD_DESKTOP=OFF for a CLI-only build.
+
+    cmake -S . -B build
+    cmake --build build
+    ctest --test-dir build --output-on-failure
+    cmake --install build
+
+Desktop keyboard shortcuts
+--------------------------
+
+Refpack starts in Navigation mode with focus in the Library. An accent
+border marks the active pane, and an outline marks the focused item.
+The footer shows the current mode and pane.
+
+In Navigation mode
+
+  h j k l       Move focus left, down, up, or right within the active pane
+  e             Enter Normal mode in the focused text field
+  i             Enter Insert mode in the focused text field
+  Enter         Open the focused Library row or activate a focused button
+  /             Start a Library search from any pane
+  p             Open or focus the PDF pane for the current reference
+  n             Create a reference and edit its citation key
+
+Inside a text field
+
+  h j k l       Move the cursor left, down, up, or right in Normal mode
+  w b e         Move to the next word, previous word, or word end in Normal mode
+  W B E         Move by words separated by whitespace in Normal mode
+  0 ^ $         Move to the start, first nonblank character, or end of the line
+  i             Go from field Normal to Insert mode
+  Esc           Go from Insert to field Normal, or from field Normal to Navigation
+
+Clicking a text field enters Insert mode directly. In the search box,
+Enter keeps the filter and returns to the results when any are available.
+Leaving field Normal with Esc also returns to the results.
+
+Alt+h and Alt+l move focus left or right between the Library, Main, and
+PDF panes. Alt+Shift+h and Alt+Shift+l move the active pane's divider left
+or right. Alt+Shift+j narrows the active pane and Alt+Shift+k widens it.
+When the PDF is open, resizing from Main uses the divider beside the PDF.
+Ctrl+S saves the current reference in any mode. Ctrl++ and Ctrl+_ increase
+or decrease the interface size. Ctrl+= and Ctrl+- also work.
+
+Press Alt+f to show letter hints on visible controls. Type the letters
+shown on a hint to press that button, open that reference, or focus that
+control. Choosing a text field lets you type into it immediately.
+Press Alt+f again inside an export or import format menu to hint its options.
+Backspace removes the last hint letter. Esc or Alt+f dismisses the hints.
+
+In Normal mode, focus a text field and press c to change or d to delete, then
+press a motion such as w, b, e, or $. For example, cw changes the
+rest of the word and keeps the following space, while dw deletes
+up to the next word start on the same line. Change commands
+enter Insert mode.
+
+  ciw / diw     Change or delete the word under the cursor
+  caw / daw     Include adjacent whitespace on the same line when available
+  ciW / diW     Use whitespace-delimited words
+  cc / dd       Change or delete the current line
+  C / D         Change or delete through the end of the line
+  Esc           Cancel a partially entered command and return to Navigation
+
+Inside the PDF document
+
+  j / k                 Scroll down or up
+  Ctrl+d / Ctrl+u        Scroll down or up by half a screen
+  Ctrl+f / Ctrl+b        Scroll down or up by a screen
+  gg / G                Jump to the start or end of the PDF
+  + / -                 Zoom in or out from the fit-width view
+  h / l                 Pan left or right when the page is wider than the pane
+  Alt+d / Esc           Close the PDF pane and return to the reference
+
+Manage a library
+----------------
+
+    refpack add knuth84 type=article 'title=Literate Programming' year=1984
+    refpack edit knuth84 'author=Donald E. Knuth'
+    refpack list literate 1984
+    refpack show knuth84
+    refpack add-file paper.pdf 'author=Jane Doe'
+    refpack import references.bib
+    refpack import references.bib --no-download
+    refpack import /path/to/mep/citations.mepml
+    refpack export references.csv
+    refpack export knuth.bib --key knuth84
+
+The GUI and CLI share the same library. On Linux it lives at
+$XDG_DATA_HOME/refpack/library.refpack, defaulting to
+~/.local/share/refpack/library.refpack. On macOS it lives under
+~/Library/Application Support/refpack, and on Windows under
+%LOCALAPPDATA%\refpack. Set REFPACK_LIBRARY or pass --library PATH before
+a command to use a different library, such as a project library.
+
+Search matches each word against the citation key, entry type, and
+metadata. Import accepts BibTeX and Mep's MEPML citation files. Imports
+with keys already in the library are merged: the existing reference
+keeps its values and gains any fields it lacks, so re-importing a file
+is safe and identical entries are ignored. Repeated keys within one
+file keep the first entry. Use --replace, or the matching option in
+the desktop app, to overwrite existing references instead. Export
+supports a single citation or the whole library in BibTeX, MEPML, or
+CSV.
+
+Attachments are stored as paths. The desktop app has a file picker for
+adding an attachment to a reference. When either app imports a local
+bibliography file, it resolves relative attachment paths from that
+file's directory. Pasted citations retain their original paths.
+
+Downloading and previewing PDFs
+-------------------------------
+
+Importing a bibliography downloads every entry whose url field ends in
+.pdf into ~/refpack, named after the citation key (for example
+~/refpack/bitcoin2008.pdf), and sets the entry's file field to that
+path. Set REFPACK_ATTACHMENTS to use another directory. Entries that
+already point to an existing local file keep it, and PDFs already in
+the directory are reused rather than downloaded again. A failed
+download is reported but does not stop the import. Pass --no-download,
+or untick "Download linked PDFs" in the desktop app's import dialog,
+to skip downloads. Try it with examples/sample.bib.
+
+In the desktop app, Open PDF or p opens the selected reference's attachment
+beside its details. Scroll through the entire document with the mouse,
+touchpad, scrollbar, or keyboard. Drag the divider to resize the PDF pane.
+The document icon in the pane opens the attachment in your default viewer.
+For a reference with a PDF link that has not been downloaded yet, Download
+PDF fetches it to ~/refpack and attaches it.

@@ -1,0 +1,240 @@
+% Sample bibliography for trying out `refpack import`.
+%
+%   refpack --library /tmp/refpack-demo.refpack import examples/sample.bib
+%   refpack --library /tmp/refpack-demo.refpack list
+%
+% The entries are real publications. Besides ordinary entries, the file
+% exercises the BibTeX features the importer handles: @string macros,
+% '#' concatenation, month macros, @preamble, @comment, parenthesised
+% entries, quoted values, bare numbers, nested braces, LaTeX escapes,
+% UTF-8 text, mixed-case entry types and relative attachment paths.
+%
+% Entries whose url ends in .pdf are downloaded on import to ~/refpack
+% (or $REFPACK_ATTACHMENTS) and attached through their file field. Pass
+% --no-download, or untick the option in the desktop app, to skip this.
+% URLs to web pages, such as the SICP and Usenet links, are left alone.
+
+@preamble{ "\providecommand{\noopsort}[1]{}" }
+
+@comment{
+  Everything in here is ignored, including things that look like entries:
+  @article{not-imported, title = {Should not appear}}
+}
+
+@string{ cacm  = "Communications of the {ACM}" }
+@string{ jacm  = {Journal of the {ACM}} }
+@string{ aw    = "Addison-Wesley" }
+@string{ mitp  = {MIT Press} }
+
+@article{knuth1984literate,
+  author    = {Donald E. Knuth},
+  title     = {Literate Programming},
+  journal   = {The Computer Journal},
+  volume    = 27,
+  number    = 2,
+  pages     = {97--111},
+  year      = 1984,
+  month     = may,
+  doi       = {10.1093/comjnl/27.2.97},
+  file      = {papers/knuth1984literate.pdf}
+}
+
+@Article{dijkstra1968goto,
+  author  = "Edsger W. Dijkstra",
+  title   = "Go To Statement Considered Harmful",
+  journal = cacm,
+  volume  = "11",
+  number  = "3",
+  pages   = "147--148",
+  year    = "1968",
+  month   = mar,
+  doi     = "10.1145/362929.362947",
+  url     = "https://homepages.cwi.nl/~storm/teaching/reader/Dijkstra68.pdf"
+}
+
+@ARTICLE{codd1970relational,
+  author   = {E. F. Codd},
+  title    = {A Relational Model of Data for Large Shared Data Banks},
+  journal  = cacm,
+  volume   = {13},
+  number   = {6},
+  pages    = {377--387},
+  year     = {1970},
+  month    = jun,
+  doi      = {10.1145/362384.362685},
+  keywords = {databases, relational model},
+  url      = {https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf}
+}
+
+@article{turing1936computable,
+  author  = {Alan M. Turing},
+  title   = {On Computable Numbers, with an Application to the
+             {E}ntscheidungsproblem},
+  journal = {Proceedings of the London Mathematical Society},
+  volume  = {s2-42},
+  number  = {1},
+  pages   = {230--265},
+  year    = {1937},
+  doi     = {10.1112/plms/s2-42.1.230},
+  note    = {Read 12 November 1936},
+  url     = {https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf}
+}
+
+@article{shannon1948mathematical,
+  author  = {Claude E. Shannon},
+  title   = {A Mathematical Theory of Communication},
+  journal = {Bell System Technical Journal},
+  volume  = {27},
+  number  = {3},
+  pages   = {379--423},
+  year    = {1948},
+  month   = jul # "--" # oct,
+  doi     = {10.1002/j.1538-7305.1948.tb01338.x},
+  url     = {https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf}
+}
+
+@book{knuth1997taocp1,
+  author    = {Donald E. Knuth},
+  title     = {The Art of Computer Programming, Volume 1: Fundamental Algorithms},
+  edition   = {Third},
+  publisher = aw,
+  address   = {Reading, Massachusetts},
+  year      = 1997,
+  isbn      = {978-0-201-89683-1}
+}
+
+@book{abelson1996sicp,
+  author    = {Harold Abelson and Gerald Jay Sussman and Julie Sussman},
+  title     = {Structure and Interpretation of Computer Programs},
+  edition   = {Second},
+  publisher = mitp,
+  address   = {Cambridge, MA},
+  year      = {1996},
+  isbn      = {0-262-51087-1},
+  url       = {https://mitpress.mit.edu/sites/default/files/sicp/index.html}
+}
+
+@book{gamma1994design,
+  author    = {Erich Gamma and Richard Helm and Ralph Johnson and John Vlissides},
+  title     = {Design Patterns: Elements of Reusable Object-Oriented Software},
+  publisher = aw,
+  year      = {1994},
+  isbn      = {0-201-63361-2}
+}
+
+@book(cormen2009clrs,
+  author    = {Thomas H. Cormen and Charles E. Leiserson and Ronald L. Rivest
+               and Clifford Stein},
+  title     = {Introduction to Algorithms},
+  edition   = {Third},
+  publisher = mitp,
+  year      = {2009},
+  isbn      = {978-0-262-03384-8}
+)
+
+@inproceedings{vaswani2017attention,
+  author    = {Ashish Vaswani and Noam Shazeer and Niki Parmar and Jakob Uszkoreit
+               and Llion Jones and Aidan N. Gomez and {\L}ukasz Kaiser
+               and Illia Polosukhin},
+  title     = {Attention Is All You Need},
+  booktitle = {Advances in Neural Information Processing Systems 30 ({NeurIPS} 2017)},
+  pages     = {5998--6008},
+  year      = {2017},
+  eprint    = {1706.03762},
+  archiveprefix = {arXiv},
+  url       = {https://arxiv.org/pdf/1706.03762.pdf}
+}
+
+@inproceedings{he2016resnet,
+  author    = {Kaiming He and Xiangyu Zhang and Shaoqing Ren and Jian Sun},
+  title     = {Deep Residual Learning for Image Recognition},
+  booktitle = {Proceedings of the {IEEE} Conference on Computer Vision and
+               Pattern Recognition ({CVPR})},
+  pages     = {770--778},
+  year      = {2016},
+  doi       = {10.1109/CVPR.2016.90},
+  eprint    = {1512.03385},
+  archiveprefix = {arXiv},
+  url       = {https://arxiv.org/pdf/1512.03385.pdf}
+}
+
+@article{lamport1978time,
+  author    = {Leslie Lamport},
+  title     = {Time, Clocks, and the Ordering of Events in a Distributed System},
+  journal   = cacm,
+  volume    = {21},
+  number    = {7},
+  pages     = {558--565},
+  year      = {1978},
+  month     = jul,
+  doi       = {10.1145/359545.359563},
+  abstract  = "The concept of one event happening before another in a
+               distributed system is examined, and is shown to define a
+               partial ordering of the events.",
+  url       = {https://lamport.azurewebsites.net/pubs/time-clocks.pdf}
+}
+
+@article{erdos1959random,
+  author  = {Paul Erd{\H{o}}s and Alfr{\'e}d R{\'e}nyi},
+  title   = {On Random Graphs {I}},
+  journal = {Publicationes Mathematicae Debrecen},
+  volume  = {6},
+  pages   = {290--297},
+  year    = {1959}
+}
+
+@article{goedel1931unentscheidbare,
+  author   = {Kurt Gödel},
+  title    = {Über formal unentscheidbare Sätze der Principia Mathematica
+              und verwandter Systeme {I}},
+  journal  = {Monatshefte für Mathematik und Physik},
+  volume   = {38},
+  pages    = {173--198},
+  year     = {1931},
+  language = {german},
+  doi      = {10.1007/BF01700692}
+}
+
+@phdthesis{nash1950noncooperative,
+  author = {John Forbes Nash, Jr.},
+  title  = {Non-Cooperative Games},
+  school = {Princeton University},
+  url    = {https://rbsc.princeton.edu/sites/default/files/Non-Cooperative_Games_Nash.pdf},
+  year   = {1950},
+  month  = may
+}
+
+@techreport{ritchie1974unix,
+  author      = {Dennis M. Ritchie and Ken Thompson},
+  title       = {The {UNIX} Time-Sharing System},
+  institution = {Bell Laboratories},
+  type        = {Technical Report},
+  year        = {1974},
+  note        = {Also published in } # cacm # {, 17(7):365--375}
+}
+
+@misc{torvalds1991linux,
+  author       = {Linus Torvalds},
+  title        = {What would you like to see most in minix?},
+  howpublished = {Usenet post to comp.os.minix},
+  year         = {1991},
+  month        = aug,
+  day          = {25},
+  url          = {https://groups.google.com/g/comp.os.minix/c/dlNtH7RRrGA}
+}
+
+@manual{gtk4docs,
+  title        = {{GTK} 4 Reference Manual},
+  organization = {The GNOME Project},
+  url          = {https://docs.gtk.org/gtk4/},
+  urldate      = {2026-11-30},
+  note         = {Math in a note: $O(n \log n)$; 100\% coverage}
+}
+
+@online{bitcoin2008,
+  author = {Satoshi Nakamoto},
+  title  = {Bitcoin: A Peer-to-Peer Electronic Cash System},
+  year   = {2008},
+  url    = {https://bitcoin.org/bitcoin.pdf},
+  file   = {papers/bitcoin.pdf},
+}

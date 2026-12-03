@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Refpack
+Comment=Manage bibliographic references
+Exec=refpack-gui
+Icon=accessories-dictionary
+Terminal=false
+Categories=Office;Education;
